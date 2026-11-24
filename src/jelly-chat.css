@@ -1,0 +1,9 @@
+.chat-invitation { position: absolute; left: 50%; bottom: 124px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; z-index: 2; }
+.jelly-chat__button { display: grid; place-items: center; width: 84px; height: 84px; padding: 0; border-radius: 46% 54% 51% 49% / 49% 45% 55% 51%; background: var(--brand-peach); color: #101724; }
+.jelly-chat__button:disabled { opacity: 1; }
+.jelly-chat__label { font-family: 'Cabinet Grotesk', sans-serif; font-size: 22px; font-weight: 600; line-height: 1.1; }
+.jelly-chat__note { color: var(--muted); font-size: 12px; max-width: 220px; }
+@media (max-width: 900px), (max-height: 699px), (prefers-reduced-motion: reduce) {
+  .chat-invitation { position: relative; inset: auto; transform: none; margin: 8px auto 0; padding-bottom: 124px; width: max-content; }
+}
+@media (max-width: 700px) { .jelly-chat__button { width: 76px; height: 76px; } }

@@ -1,0 +1,7 @@
+.page-navigation { position: fixed; inset: 0; width: 100%; max-width: none; height: 100dvh; max-height: none; padding: 0; margin: 0; border: 0; overflow: hidden; background: transparent; }
+.page-navigation:not([open]) { display: none; }
+.page-navigation::backdrop { background: transparent; }
+.page-navigation__steps { position: absolute; inset: 0; display: flex; pointer-events: none; }
+.page-navigation__step { flex: 1; margin-right: -1px; height: 100%; background: #f3f0e9; transform: translateY(100%); }
+:root[data-theme='light'] .page-navigation__step { background: #0a0f1c; }
+@media print { .page-navigation { display: none; } }

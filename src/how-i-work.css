@@ -1,0 +1,40 @@
+@font-face {
+  font-family: 'Roboto Flex';
+  src: url('/fonts/roboto-flex-variable.ttf') format('truetype');
+  font-style: normal;
+  font-weight: 100 1000;
+  font-stretch: 25% 151%;
+  font-display: swap;
+}
+
+.how-section { position: relative; z-index: 5; }
+.how-section__surface { background: var(--page-background); border-top: 1px solid var(--line); padding-block: clamp(56px, 7vw, 104px) clamp(64px, 8vw, 120px); }
+.how-section__title-dock { position: sticky; top: 0; z-index: 3; background: var(--page-background); padding: 24px; margin-bottom: clamp(40px, 5vw, 72px); }
+.how-section__title-dock::after { content: ''; position: absolute; top: 100%; left: 0; right: 0; height: 72px; background: linear-gradient(to bottom, var(--page-background), transparent); pointer-events: none; }
+.how-section__title { width: min(100%, 70vw); height: clamp(60px, 11vw, 160px); }
+.how-section__title .text-pressure-title { letter-spacing: -0.04em; }
+.how-section__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 8vw, 128px); }
+.how-section__approach > h3 { max-width: 18ch; font-family: 'Cabinet Grotesk', sans-serif; font-size: clamp(32px, 3.2vw, 48px); line-height: 1.12; font-weight: 600; letter-spacing: -0.035em; }
+.how-section__body { margin-top: 24px; max-width: 50ch; font-size: 18px; line-height: 1.75; color: var(--muted); }
+.how-section__ai { margin-top: 36px; padding-left: 22px; border-left: 2px solid var(--display-accent); }
+.how-section__ai h4 { font-family: 'Cabinet Grotesk', sans-serif; font-weight: 600; font-size: 20px; margin-bottom: 12px; }
+.how-section__ai p { color: var(--muted); font-size: 16px; line-height: 1.7; max-width: 50ch; }
+.how-section__steps { list-style: none; margin: 0; padding: 0; }
+.how-section__steps > li { display: grid; grid-template-columns: 24px 1fr; gap: 20px; padding-block: 26px; border-bottom: 1px solid var(--line); }
+.how-section__steps > li:first-child { padding-top: 0; }
+.how-section__number { padding-top: 6px; font-size: 11px; color: var(--display-accent); }
+.how-section__steps h3 { font-family: 'Cabinet Grotesk', sans-serif; font-size: 26px; font-weight: 600; letter-spacing: -0.025em; }
+.how-section__steps p { margin-top: 12px; max-width: 46ch; color: var(--muted); font-size: 17px; line-height: 1.7; }
+@media (max-width: 700px) {
+  .how-section__title { height: clamp(52px, 11vw, 80px); }
+  .how-section__title-dock { margin-bottom: 36px; padding: 16px; }
+  .how-section__title-dock::after { height: 48px; }
+  .how-section__grid { grid-template-columns: 1fr; gap: 40px; }
+  .how-section__body { font-size: 17px; line-height: 1.65; }
+  .how-section__ai { margin-top: 28px; padding-left: 18px; }
+  .how-section__steps > li { gap: 12px; padding-block: 22px; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-height: 620px) {
+  /* The incoming surface covers the final viewport of the pinned work section. */
+  .how-section { margin-top: -100svh; }
+}

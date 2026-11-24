@@ -1,0 +1,10 @@
+.resume-folder { position: fixed; z-index: 90; top: max(24px, env(safe-area-inset-top)); right: var(--nav-gutter, 32px); width: 60px; height: 68px; pointer-events: none; }
+.resume-folder__position { position: absolute; top: 0; right: 0; width: max-content; transform: scale(0.2); transform-origin: top right; pointer-events: auto; }
+.resume-folder__caption { position: absolute; top: 58px; right: 0; white-space: nowrap; font-size: 9px; letter-spacing: 0.09em; color: var(--ink); }
+.resume-folder[data-open='true'] .resume-folder__caption { top: 22px; right: 0; }
+.resume-folder .folder-stage:focus-visible { outline: 3px solid var(--display-accent); outline-offset: 12px; border-radius: 12px; }
+.resume-folder .folder-item:focus-visible { outline: 3px solid #242724; outline-offset: 6px; }
+.resume-folder .folder-doc-title { flex: none; color: #242724; font-size: 20px; }
+.resume-folder .folder-doc-text { color: #626262; font-size: 16px; }
+@media (max-width: 600px) { .resume-folder { top: max(20px, env(safe-area-inset-top)); right: 24px; } }
+@media print { .resume-folder, .about-page, .cover-header, .theme-toggle { display: none !important; } }

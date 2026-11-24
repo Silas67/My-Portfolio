@@ -1,0 +1,7 @@
+.page-entrance { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; color: #eda886; touch-action: none; }
+.page-entrance__surface { position: absolute; inset: 0; width: 100%; height: calc(100% + var(--entrance-curve, 300px)); overflow: visible; fill: #171c24; pointer-events: none; }
+.page-entrance__identity { position: relative; z-index: 1; text-align: center; }
+.page-entrance__brand { font-family: 'Anton', sans-serif; font-size: 24px; font-weight: 400; }
+.page-entrance__counter { display: flex; justify-content: center; align-items: baseline; margin-top: 28px; padding-inline: 20px; font-family: 'Cabinet Grotesk', sans-serif; font-size: clamp(28px, 7.5vw, 4.5rem); font-weight: 500; letter-spacing: -0.035em; line-height: 1.2; font-variant-numeric: tabular-nums; white-space: nowrap; min-width: min(13ch, calc(100vw - 40px)); }
+.page-entrance__caption { margin-top: 24px; color: #edebe4; font-family: 'Cabinet Grotesk', sans-serif; font-size: 14px; }
+@media print { .page-entrance { display: none; } }

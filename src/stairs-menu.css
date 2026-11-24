@@ -1,0 +1,144 @@
+/* A bottom-up interpretation of Olivier Larose's sliding stairs menu.
+   Each panel moves as one composited surface; the modal supplies focus trapping. */
+.stairs-menu {
+  --stairs-ease: cubic-bezier(0.77, 0, 0.175, 1);
+  --menu-background: #f3f0e9;
+  --menu-heading: #242724;
+  --ink: #242724;
+  --muted: #686960;
+  --line: #d6d3c9;
+  --display-accent: #ae492e;
+  --surface-soft: #e9e6dd;
+  --menu-hover-ink: #101724;
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  color: var(--ink);
+  background: transparent;
+  visibility: hidden;
+  pointer-events: none;
+  transition: visibility 0s 620ms;
+}
+.stairs-menu::backdrop { background: transparent; }
+.stairs-menu[data-open='true'] { visibility: visible; pointer-events: auto; transition-delay: 0s; }
+.stairs-menu__panels { position: absolute; inset: 0; display: flex; pointer-events: none; }
+.stairs-menu__panel {
+  flex: 1;
+  height: 100%;
+  margin-right: -1px;
+  background: var(--menu-background);
+  transform: translateY(100%);
+  transition: transform 440ms var(--stairs-ease);
+  transition-delay: calc(var(--step) * 35ms + 40ms);
+}
+.stairs-menu[data-open='true'] .stairs-menu__panel {
+  transform: translateY(0);
+  transition-delay: calc(var(--reverse-step) * 40ms);
+}
+.stairs-menu__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - clamp(84px, 8.8vw, 100px) - env(safe-area-inset-bottom, 0px));
+  padding: clamp(24px, 4vw, 56px) var(--nav-gutter) 24px;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.stairs-menu__heading, .stairs-menu__note {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.stairs-menu[data-open='true'] .stairs-menu__heading,
+.stairs-menu[data-open='true'] .stairs-menu__note { opacity: 1; transition-delay: 440ms; }
+.stairs-menu__links { display: flex; flex-direction: column; justify-content: center; flex: 1; margin-block: 32px; }
+.stairs-menu__row {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vw, 48px);
+  min-height: 64px;
+  padding-block: clamp(12px, 1.8vh, 24px);
+  border-bottom: 1px solid var(--line);
+  opacity: 0;
+  transform: translateY(32px);
+  transition: transform 200ms var(--stairs-ease), opacity 120ms ease, color 160ms ease;
+}
+.stairs-menu__label { display: block; flex: none; width: max-content; max-width: 100%; text-decoration: none; }
+.stairs-menu__row::before { content: ''; position: absolute; inset: 0 calc(-1 * var(--nav-gutter)); background: var(--brand-peach); opacity: 0; z-index: -1; transition: opacity 160ms ease; pointer-events: none; }
+.stairs-menu__row:focus-visible { --menu-heading: #101724; outline: none; }
+.stairs-menu__row:focus-visible::before { opacity: 1; }
+.stairs-menu__row:focus-visible > span { color: #101724; }
+@media (hover: hover) and (pointer: fine) {
+  .stairs-menu__row:hover { --menu-heading: #101724; }
+  .stairs-menu__row:hover::before { opacity: 1; }
+  .stairs-menu__row:hover > span { color: #101724; }
+}
+.stairs-menu__label:focus-visible { outline: 2px solid var(--display-accent); outline-offset: 6px; }
+.stairs-menu__row:first-child { border-top: 1px solid var(--line); }
+.stairs-menu[data-open='true'] .stairs-menu__row {
+  opacity: 1;
+  transform: translateY(0);
+  transition-duration: 400ms, 200ms, 160ms;
+  transition-delay: calc(260ms + var(--link) * 50ms), calc(260ms + var(--link) * 50ms), 0s;
+}
+.stairs-menu__number { flex: none; align-self: flex-start; padding-top: 12px; color: var(--display-accent); font-size: 11px; }
+.stairs-menu__label { color: var(--menu-heading); font-family: 'Anton', sans-serif; font-size: clamp(48px, min(8.2vw, 11vh), 128px); font-weight: 400; letter-spacing: -0.025em; line-height: 1.06; text-transform: uppercase; }
+.stairs-menu__arrow { margin-left: auto; color: var(--display-accent); font-size: clamp(26px, 4vw, 56px); }
+.stairs-menu__caption { font-family: 'Cabinet Grotesk', sans-serif; font-size: 15px; letter-spacing: 0; }
+.stairs-menu__heading > p:last-child { justify-content: flex-end; text-align: right; }
+.stairs-menu__note a { display: flex; align-items: center; min-height: 44px; }
+.stairs-menu__bar {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: calc(clamp(72px, 8.8vw, 100px) + env(safe-area-inset-bottom, 0px));
+  padding-inline: var(--nav-gutter);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+:root[data-theme='light'] .stairs-menu {
+  --menu-background: #0a0f1c;
+  --menu-heading: #edebe4;
+  --ink: #edebe4;
+  --muted: #b0b6c0;
+  --line: #edebe426;
+  --display-accent: #eda886;
+  --surface-soft: #101724;
+  --menu-hover-ink: #fffaf4;
+}
+@media (max-width: 700px) {
+  .stairs-menu__heading { font-size: 8px; }
+  .stairs-menu__heading > p:last-child { max-width: 140px; text-align: right; line-height: 1.6; }
+  .stairs-menu__label { font-size: clamp(38px, 9.5vw, 64px); }
+  .stairs-menu__number { padding-top: 5px; font-size: 9px; }
+  .stairs-menu__row { padding-block: 22px; }
+  .stairs-menu__note { gap: 16px; font-size: 9px; }
+  .stairs-menu__caption { max-width: 200px; font-size: 14px; line-height: 1.5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stairs-menu { transition-delay: 160ms; }
+  .stairs-menu__panel { transform: none; opacity: 0; transition: opacity 150ms ease; }
+  .stairs-menu[data-open='true'] .stairs-menu__panel { opacity: 1; transition-delay: 0s; }
+  .stairs-menu__row { transform: none; }
+  .stairs-menu[data-open='true'] .stairs-menu__row,
+  .stairs-menu[data-open='true'] .stairs-menu__heading,
+  .stairs-menu[data-open='true'] .stairs-menu__note { transition-delay: 0s; transition-duration: 150ms; }
+}
+@media print { .stairs-menu { display: none; } }

@@ -1,0 +1,13 @@
+node_modules/
+node_modules
+.npm-cache/
+.vite-dev*.log
+.vercel/
+.env*.local
+dist/
+.env
+.env.*
+!.env.example
+*.log
+
+.vercel

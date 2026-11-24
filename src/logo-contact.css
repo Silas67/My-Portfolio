@@ -1,0 +1,54 @@
+.logo-contact { position: relative; overflow: clip; background: var(--page-background); z-index: 6; }
+.company-marks { overflow: hidden; padding-block: 64px 100px; }
+.company-marks__heading h2 { font-family: 'Cabinet Grotesk', sans-serif; font-size: clamp(38px, 5vw, 72px); font-weight: 500; line-height: 1.08; letter-spacing: -0.04em; }
+.company-marks__heading > .blur-paragraph { margin-top: 20px; color: var(--muted); font-size: 18px; }
+.company-marks__preview { margin-top: 12px; color: var(--muted); font-size: 12px; }
+.company-marks__rows { margin-top: clamp(40px, 6vw, 80px); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.company-marks__row { display: flex; width: max-content; gap: 56px; align-items: center; padding-block: 24px; }
+.company-mark { display: flex; align-items: center; gap: 14px; min-width: 220px; color: var(--ink); }
+.company-mark > span { font-size: 28px; font-weight: 700; letter-spacing: -0.045em; white-space: nowrap; }
+.company-mark[data-mark='1'] > span { font-family: Georgia, serif; font-style: italic; font-size: 38px; }
+.company-mark[data-mark='2'] > span { font-weight: 400; letter-spacing: 0.12em; font-size: 23px; }
+.company-marks__hint { display: flex; justify-content: space-between; margin-top: 40px; color: var(--muted); font-size: 13px; }
+.logo-contact__contact {
+  position: relative;
+  --ink: var(--contact-ink);
+  --muted: var(--contact-muted);
+  --teal: var(--contact-ink);
+  --accent: var(--display-accent);
+  color: var(--ink);
+  background: var(--contact-surface);
+  transform-origin: center center;
+}
+.logo-contact__contact .contact-section { border-top: 0; }
+.contact-display-heading { display: flex; align-items: baseline; gap: 12px; width: max-content; max-width: 100%; margin: 0 0 50px; color: var(--ink); font-family: 'Anton', sans-serif; font-size: clamp(90px, 20vw, 288px); font-weight: 400; line-height: 1; letter-spacing: -0.02em; }
+.contact-display-heading > .split-parent { flex: none; white-space: nowrap !important; }
+.contact-telephone { display: block; flex: none; width: clamp(36px, 5vw, 76px); height: auto; color: #fff; pointer-events: none; }
+@media (max-width: 700px) { .contact-display-heading { font-size: clamp(56px, 18vw, 126px); gap: 10px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .logo-contact { height: 100svh; }
+  .logo-contact__track { display: flex; align-items: flex-start; width: 200%; min-height: 100%; touch-action: pan-y pinch-zoom; }
+  .company-marks, .logo-contact__contact { flex: 0 0 50%; width: 50%; min-width: 0; min-height: 100svh; }
+  .company-marks { display: flex; flex-direction: column; justify-content: center; }
+  .logo-contact__contact { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+}
+@media (prefers-reduced-motion: no-preference) and (min-width: 901px) and (min-height: 700px) {
+  .logo-contact__contact .contact-section { width: min(1280px, calc(100% - 112px)); padding-block: 64px 120px; }
+}
+@media (max-width: 700px) {
+  .company-marks { padding-block: 48px 64px; }
+  .company-marks__row { gap: 32px; padding-block: 20px; }
+  .company-mark { min-width: 180px; gap: 10px; }
+  .company-mark > span { font-size: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .company-marks__rows { padding-inline: max(20px, calc((100% - 1280px) / 2)); -webkit-mask-image: none; mask-image: none; }
+  .company-marks__row:first-child { width: 100%; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 32px; }
+  .company-marks__row:last-child, .company-mark:nth-child(n+7) { display: none; }
+  .company-mark { min-width: 0; }
+  .company-marks__hint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) and (max-width: 700px) {
+  .company-mark svg { width: 32px; height: 32px; }
+  .company-mark[data-mark='1'] > span { font-size: 30px; }
+}

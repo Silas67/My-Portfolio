@@ -1,0 +1,11 @@
+node_modules
+dist
+.npm-cache
+.git
+.agents
+.codex
+.aws
+.env*
+*.log
+cover.png
+info.md

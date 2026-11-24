@@ -1,0 +1,116 @@
+:root {
+  color-scheme: dark;
+  --brand-peach: #eda886;
+  --contact-surface: #2c443b;
+  --contact-ink: #edebe4;
+  --contact-muted: #ced9cf;
+  --display-accent: var(--brand-peach);
+  --surface-raised: #121a29;
+  --surface-soft: #101724;
+  --button-ink: #10131b;
+  --focus: #79d4bb;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page-background: #f3f0e9;
+  --contact-surface: #c5d0bf;
+  --contact-ink: #182820;
+  --contact-muted: #465746;
+  --ink: #242724;
+  --muted: #686960;
+  --line: #d6d3c9;
+  --accent: #a3462b;
+  --display-accent: #ae492e;
+  --teal: #24664f;
+  --panel: #eae7df;
+  --surface-raised: #faf8f3;
+  --surface-soft: #e9e6dd;
+  --button-ink: #fffaf4;
+  --focus: #923d26;
+}
+
+html {
+  color: var(--ink);
+  background: var(--page-background);
+  scrollbar-color: var(--line) var(--page-background);
+  scroll-padding-top: 24px;
+  scroll-padding-bottom: calc(88px + env(safe-area-inset-bottom, 0px));
+}
+body {
+  color: var(--ink);
+}
+::selection {
+  background: var(--display-accent);
+  color: var(--page-background);
+}
+a,
+button {
+  text-underline-offset: 0.25em;
+}
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 5px;
+}
+.home-cover {
+  --cover-peach: var(--display-accent);
+  color: var(--ink);
+}
+.primary-action,
+.filter-row button[aria-pressed="true"],
+.skip-link {
+  color: var(--button-ink);
+}
+.case-dialog,
+.dialog-top {
+  background: var(--surface-raised);
+}
+.case-dialog::backdrop {
+  background: #090c1699;
+}
+.architecture li {
+  background: var(--surface-soft);
+}
+.toast {
+  background: var(--ink);
+  color: var(--page-background);
+  border-color: var(--line);
+}
+.consulting-note {
+  background: var(--panel);
+}
+
+.theme-toggle {
+  position: fixed;
+  z-index: 40;
+  bottom: calc(clamp(14px, 2.1vw, 28px) + env(safe-area-inset-bottom, 0px));
+  right: calc(clamp(20px, 5.2vw, 88px) + 56px);
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--ink);
+  background: transparent;
+  font-family: "Cabinet Grotesk", sans-serif;
+  font-size: 13px;
+  line-height: 1;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+.theme-toggle:hover {
+  background: var(--surface-soft);
+}
+.site-footer {
+  padding-bottom: calc(116px + env(safe-area-inset-bottom, 0px));
+}
+
+@media print {
+  .theme-toggle {
+    display: none;
+  }
+}
