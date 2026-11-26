@@ -48,7 +48,9 @@ export function SiteHeader() {
   }, []);
 
   return <header className="cover-header">
-    <a className="cover-wordmark" href={homeLink('top')} aria-label="AGBK — home" onClick={() => setMenuOpen(false)}>AGBK</a>
+    <a className="cover-wordmark" href={homeLink('top')} aria-label="AGBK — home" onClick={() => setMenuOpen(false)}>
+      <img src="/identity/silas-logo.jpg" alt="" />
+    </a>
     <button ref={menuButton} className="cover-menu-toggle" type="button"
       aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}
       aria-expanded={menuOpen} aria-controls="stairs-menu" aria-haspopup="dialog" onClick={() => setMenuOpen(open => !open)}>
@@ -73,7 +75,9 @@ export function SiteHeader() {
         <div className="stairs-menu__note"><AnimatedParagraph className="stairs-menu__caption" text="Thoughtful design. Shipped with care." reveal={cornerReady} /><a href={site.github} target="_blank" rel="noreferrer"><AnimatedParagraph text="GITHUB ↗" reveal={cornerReady} /></a></div>
       </div>
       <div className="stairs-menu__bar">
-        <a className="cover-wordmark" href={homeLink('top')} aria-label="AGBK — home" onClick={() => setMenuOpen(false)}>AGBK</a>
+        <a className="cover-wordmark" href={homeLink('top')} aria-label="AGBK — home" onClick={() => setMenuOpen(false)}>
+          <img src="/identity/silas-logo.jpg" alt="" />
+        </a>
         <button className="cover-menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation' : 'Reopen navigation'}
           aria-expanded={menuOpen} aria-controls="stairs-menu" onClick={() => setMenuOpen(open => !open)} autoFocus>
           <span /><span /><span />

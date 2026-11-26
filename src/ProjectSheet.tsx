@@ -112,7 +112,7 @@ export function ProjectSheet({project, onClose, onNavigate}: {
     {project && <>
       <header className="project-sheet__topbar">
         <div className="project-sheet__identity"><strong>{project.name}</strong><span>by</span>
-          <a href="/about"><img src="/identity/silas-profile.png" alt="" width="28" height="28" />Silas Ejimonye</a>
+          <a href="/about"><img src="/identity/silas-profile.jpg" alt="" width="28" height="28" />Silas Ejimonye</a>
         </div>
         <div className="project-sheet__paging" aria-label="Browse projects">
           <span>{String(index + 1).padStart(2, '0')} / {String(projects.length).padStart(2, '0')}</span>
